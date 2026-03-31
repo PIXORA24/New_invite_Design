@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600&display=swap" rel="stylesheet">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+<title>Nidhishree & Gopi Chand Invitation</title>
+
+<link rel="stylesheet" href="glass.css">
+</head>
+
+<body>
+
+  <!-- Dim Layer (MUST be inside body) -->
+  <div id="navDim"></div>
+
+  <!-- Invite Video -->
+  <div class="invite-frame">
+
+    <video id="video" playsinline muted preload="metadata" loop></video>
+
+    <!-- Loading Spinner -->
+    <div id="loader" class="invite-loader">
+      <div class="loader-spinner"></div>
+    </div>
+
+    <div id="overlay">
+      <div class="overlay-copy">
+        <div id="greeting" class="greeting" hidden></div>
+        <button id="openBtn">Tap to Open</button>
+      </div>
+    </div>
+
+    <!-- Sound Pill (Android audio fallback) -->
+    <button id="soundPill" class="sound-pill" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="23" y1="9" x2="17" y2="15"/>
+        <line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+      Tap for Sound
+    </button>
+
+  </div>
+
+  <!-- Floating Greeting (shown briefly when no overlay) -->
+  <div id="floatingGreeting" class="floating-greeting" hidden></div>
+
+  <!-- Action Band -->
+  <div class="action-bar">
+    <a id="mapBtn" target="_blank" rel="noopener">Directions</a>
+    <a id="calendarBtn">Add to Calendar</a>
+    <a id="rsvpBtn" hidden>RSVP</a>
+  </div>
+
+  <a id="studioLink" class="studio-link" target="_blank" rel="noopener" hidden>
+    <span id="studioLinkLabel" class="studio-link__label"></span>
+    <span class="studio-link__pill">
+      <span class="studio-link__row">
+        <svg class="studio-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+          <circle cx="12" cy="12" r="4.1"></circle>
+          <circle cx="17.2" cy="6.8" r="1.1"></circle>
+        </svg>
+        <span id="studioLinkName" class="studio-link__name"></span>
+      </span>
+    </span>
+  </a>
+
+  <audio id="audio" preload="auto"></audio>
+
+  <script src="site-config.js"></script>
+  <script src="analytics.js"></script>
+  <script src="invite.js"></script>
+
+</body>
+</html>
